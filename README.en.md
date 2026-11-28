@@ -1,0 +1,46 @@
+# JMS for Windows
+
+[繁體中文](README.md) · English
+
+JMS is a Jellyfin player for Windows x64. Connect to your Jellyfin server to search your library, play videos, and switch audio and subtitle tracks. If you link Seerr or Jellyseerr, you can also request media, follow your requests, and report issues from the app.
+
+## Download and install
+
+| Release | Choose it for |
+| --- | --- |
+| [Download the stable release][stable] | Everyday use. GitHub’s Latest page opens the newest stable Windows release. |
+| [Download the .66 prerelease][preview] | Early access to features such as remembering the timing of each subtitle track. See [all releases][releases] for other builds. |
+
+1. Expand **Assets** on the release page. Download the installer ending in `-x64-setup.exe` and the `SHA256SUMS.txt` file from the same release. Both stable `.58+67` and prerelease `.66+77` ship a Setup installer and require Windows x64 build 17763 or later. Some older releases also include a portable ZIP.
+2. The installer is unsigned, so Windows SmartScreen may show an unknown-publisher warning. Open PowerShell in your download folder and run the command below. Compare the hash with the SHA-256 listed for the same filename, then run the installer if they match.
+3. Open JMS, enter your Jellyfin server address, and sign in with your account on that server.
+
+```powershell
+Get-FileHash .\JMS-Windows-*-x64-setup.exe -Algorithm SHA256
+```
+
+If JMS is already installed, open **Settings → About → Check for updates**. Enable **Receive pre-releases** to include test versions. Automatic checks notify you when an update is available. You choose when to download and install it.
+
+## Playback and subtitles
+
+During playback, you can switch audio tracks, adjust subtitle timing, or turn on ambient lighting or a sleep timer. In `.66`, the MPV player can remember separate offsets for primary and secondary subtitles. JMS restores an offset when the same account plays the same edition and selects the same subtitle track again.
+
+![JMS .44 Web library home at desktop width][home]
+
+This screenshot uses demo media to show the interface shared by Windows and Web. See the [screenshot gallery and credits][gallery] for more views.
+
+## Source and license
+
+This repository contains Windows release records. For the full app source for a specific version, download `JMS-Windows-…-source.zip` from its **Assets**. GitHub’s automatic **Source code** archives contain a snapshot of this release repository. The same release also includes the corresponding source and licensing materials for native dependencies.
+
+JMS is based on [Fladder][upstream] and licensed under [GPLv3][license]. The shared app source and Android builds are in [JMS-Android][app]. Linux builds are in [JMS-Linux][linux].
+
+[stable]: https://github.com/jim608/JMS-Desktop/releases/latest
+[releases]: https://github.com/jim608/JMS-Desktop/releases
+[preview]: https://github.com/jim608/JMS-Desktop/releases/tag/v0.12.1-jms.66%2B77
+[app]: https://github.com/jim608/JMS-Android/tree/jms
+[linux]: https://github.com/jim608/JMS-Linux
+[upstream]: https://github.com/DonutWare/Fladder
+[license]: https://github.com/jim608/JMS-Android/blob/jms/LICENSE
+[home]: https://raw.githubusercontent.com/jim608/JMS-Android/5a26ee3e80b05a6b49b13e3f34baf8c650b294fd/docs/images/jms-desktop-home.png
+[gallery]: https://github.com/jim608/JMS-Android/blob/5a26ee3e80b05a6b49b13e3f34baf8c650b294fd/docs/images/README.md

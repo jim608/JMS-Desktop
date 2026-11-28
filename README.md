@@ -1,64 +1,46 @@
 # JMS Windows 桌面版
 
-JMS（Jim608 Media Server）是基於 [DonutWare/Fladder](https://github.com/DonutWare/Fladder) 的 Jellyfin 用戶端。本倉庫專門提供 **Windows x64** 發布與更新資訊；可用的安裝程式或 Portable ZIP 以各版實際附件為準。
+繁體中文 · [English](README.en.md)
 
-## 下載與更新
+JMS 是 Windows x64 的 Jellyfin 播放器。連上自己的 Jellyfin 伺服器，就能搜尋媒體庫、播放影片、切換音軌與字幕。連結 Seerr 或 Jellyseerr 後，也能在同一個介面點片、追蹤申請與回報問題。
 
-請從 [Windows Releases](https://github.com/jim608/JMS-Desktop/releases) 選擇已發布附件。2026-11-12 核對的現行公開版為 **[0.11.1-jms.59+68 TEST](https://github.com/jim608/JMS-Desktop/releases/tag/v0.11.1-jms.59%2B68)**（Prerelease），提供 Windows x64 Setup；本版沒有 Portable ZIP，其他版本的附件不可混用。
+## 下載與安裝
 
-安裝程式維持未簽章，請閱讀同版說明並核對 SHA256。本版 15 項資產已完成匿名下載校驗，隔離啟動與退出通過；實際安裝、播放及升級仍未驗收。GitHub 的正式發布標記不代表實體手機、Tesla、真實 Jellyfin 遙控與所有 GPU／音訊情境已驗收；目前已知限制見版本說明。原始碼修補、草稿 PR 或 CI 成功不等於新安裝包已發布。
+| 版本 | 適合誰 |
+| --- | --- |
+| [下載穩定版][stable] | 一般使用。GitHub 的 Latest 頁面會開啟最新穩定版。 |
+| [下載 .66 測試版][preview] | 想先試用主、次字幕分別記住時間偏移等新功能。其他測試版見[所有版本][releases]。 |
 
-自動檢查更新不會自動安裝；安裝前仍須使用者確認。要接收 Prerelease，請開啟「接收測試版」。
+1. 在版本頁展開 **Assets**，下載檔名以 `-x64-setup.exe` 結尾的安裝程式及同頁的 `SHA256SUMS.txt`。穩定版 `.58+67` 與測試版 `.66+77` 均提供 Setup，系統需求為 Windows x64、組建 17763 或更新版本。部分舊版另有 Portable ZIP。
+2. 安裝檔未簽章，Windows SmartScreen 可能提示無法辨識發行者。在下載目錄開啟 PowerShell，執行下方指令，將安裝檔的雜湊值與清單中同檔名的 SHA-256 比對，相符後再執行安裝程式。
+3. 開啟 JMS，輸入 Jellyfin 伺服器網址，再用該伺服器的帳號登入。
 
-## 畫面與功能
+```powershell
+Get-FileHash .\JMS-Windows-*-x64-setup.exe -Algorithm SHA256
+```
 
-JMS 讓你瀏覽自己的 Jellyfin 媒體庫、播放影片與選擇字幕，並透過原生介面使用自己的 Seerr 點片服務。
+已安裝 JMS 的使用者可到 **設定 → 關於 → 檢查更新**。想接收預發行版時，先開啟 **接收測試版**。自動檢查只會通知，由你決定何時下載及安裝。
 
-以下為 **JMS `.44` Web 完整 App 的實際執行截圖**，使用本機示範資料及原創封面，沒有重繪介面。桌面／手機寬度展示共用 UI，不是本倉庫原生平台或手機硬體的驗收證據。
+## 播放與字幕
 
-<table>
-  <tr><th>桌面首頁</th><th>手機寬度首頁</th></tr>
-  <tr>
-    <td width="72%"><img src="https://raw.githubusercontent.com/jim608/JMS-Android/5a26ee3e80b05a6b49b13e3f34baf8c650b294fd/docs/images/jms-desktop-home.png" alt="JMS .44 Web 實際桌面首頁，本機示範資料" width="100%"></td>
-    <td width="28%"><img src="https://raw.githubusercontent.com/jim608/JMS-Android/5a26ee3e80b05a6b49b13e3f34baf8c650b294fd/docs/images/jms-mobile-home.png" alt="JMS .44 Web 實際手機寬度首頁，本機示範資料" width="100%"></td>
-  </tr>
-  <tr><th>桌面影片詳細頁</th><th>手機寬度影片詳細頁</th></tr>
-  <tr>
-    <td><img src="https://raw.githubusercontent.com/jim608/JMS-Android/5a26ee3e80b05a6b49b13e3f34baf8c650b294fd/docs/images/jms-desktop-details.png" alt="JMS .44 Web 實際影片詳細頁" width="100%"></td>
-    <td><img src="https://raw.githubusercontent.com/jim608/JMS-Android/5a26ee3e80b05a6b49b13e3f34baf8c650b294fd/docs/images/jms-mobile-details.png" alt="JMS .44 Web 實際手機寬度影片詳細頁" width="100%"></td>
-  </tr>
-</table>
+播放時可切換音軌、微調字幕時間，也可開啟環境光或睡眠計時器。`.66` 的 MPV 播放器可為主字幕和次字幕分別儲存時間偏移。下次同一帳號播放同一版本的影片、選到同一條字幕軌時，就會套用該軌的設定。
 
-**Discord 實際播放卡片**：使用者提供並同意公開作品名稱、封面及進度。此圖代表當次顯示結果，封面整合仍在驗證。
+![JMS .44 Web 版在桌面寬度下的媒體庫首頁][home]
 
-![Discord 實際顯示 JMS 播放狀態](https://raw.githubusercontent.com/jim608/JMS-Android/5a26ee3e80b05a6b49b13e3f34baf8c650b294fd/docs/images/discord-presence.png)
+這張圖使用示範媒體，展示 Windows 與 Web 共用的介面。出處與其他畫面見[截圖說明][gallery]。
 
-[圖片來源與標示](https://github.com/jim608/JMS-Android/blob/5a26ee3e80b05a6b49b13e3f34baf8c650b294fd/docs/images/README.md)
+## 原始碼與授權
 
-- **瀏覽媒體**：連線自己的 Jellyfin 伺服器，瀏覽媒體庫、搜尋作品並切換帳號。
-- **播放與字幕**：選擇音軌與字幕；使用 MPV 播放時可用秒數輸入或滑軌微調字幕時間。雙軌及字幕格式能力依播放器與平台而定。
-- **Seerr 點片**：使用自己設定的 Jellyseerr／Seerr 服務搜尋作品、查看申請紀錄及回報問題；登入與可用操作依服務權限決定。
-- **環境光與睡眠**：提供可調強度、擴散範圍的播放環境光與睡眠計時，依觀看習慣安排播放。
+本倉庫保存 Windows 發行紀錄。要取得某一版的完整 App 原始碼，請下載同一版 **Assets** 中的 `JMS-Windows-…-source.zip`。GitHub 自動產生的 **Source code** 壓縮包是此發布倉庫的快照。各版原生依賴的授權與來源材料也附在同一頁。
 
-<details>
-<summary>歷史版本 .45 的下載與功能說明（非目前版本）</summary>
+JMS 基於 [Fladder][upstream]，採用 [GPLv3][license]。共用 App 原始碼與 Android 版本在 [JMS-Android][app]，Linux 版本在 [JMS-Linux][linux]。
 
-### 歷史版本 .45
-
-當時的公開測試版為 [JMS 0.11.1-jms.45+47](https://github.com/jim608/JMS-Desktop/releases/tag/v0.11.1-jms.45)，提供 Windows x64 [安裝程式](https://github.com/jim608/JMS-Desktop/releases/download/v0.11.1-jms.45/JMS-Windows-0.11.1-jms.45-x64-setup.exe)與 [Portable ZIP](https://github.com/jim608/JMS-Desktop/releases/download/v0.11.1-jms.45/JMS-Windows-0.11.1-jms.45-x64-portable.zip)。本版新增「一起看」：朋友各自登入同一台 Jellyfin，在播放器建立房間或輸入 6 位房間碼加入，同步播放、暫停及跳轉。Discord 分享維持預設關閉，須另行同意。安裝程式及 App 均未簽章，使用前請閱讀版本說明中的驗證限制與更新注意事項。
-
-公開版本以 [Releases](https://github.com/jim608/JMS-Desktop/releases) 為準，各版提供 Windows x64 安裝程式、Portable ZIP、更新資訊、SHA256 校驗清單、完整 App 來源及原生依賴材料。實機驗證限制與未簽章狀態詳見各版本說明。
-
-自動檢查更新不會自動安裝；安裝前須由使用者確認，並核對平台、版本與 SHA256。穩定版不會接收測試版；未簽章版本可能顯示 Windows SmartScreen 提示，簽章狀態以各版本說明為準。
-
-</details>
-
-## 共用來源與其他平台
-
-共用 Flutter 原始碼維護於 [JMS-Android 的 jms 分支](https://github.com/jim608/JMS-Android/tree/jms)，本倉庫不另存一份 lib/。每版附件提供精確 sourceCommit 對應的完整來源、校驗清單與原生依賴材料。GitHub 自動 Source code.zip 僅含發布倉庫文件；發布 tag 與共用來源提交分開記錄。
-
-Linux（EndeavourOS／Arch x86_64）請使用 [JMS-Linux](https://github.com/jim608/JMS-Linux)。Windows 與 Linux 使用獨立發布庫，不互相作為更新備援。Android 使用 [JMS-Android](https://github.com/jim608/JMS-Android)。
-
-## 授權
-
-JMS 沿用 Fladder 的 GPLv3 授權，保留 DonutWare、原作者與第三方署名。原生材料依各平台實際散布的二進位檔核對；其他平台的驗證結果不代替 Windows 驗證。
+[stable]: https://github.com/jim608/JMS-Desktop/releases/latest
+[releases]: https://github.com/jim608/JMS-Desktop/releases
+[preview]: https://github.com/jim608/JMS-Desktop/releases/tag/v0.12.1-jms.66%2B77
+[app]: https://github.com/jim608/JMS-Android/tree/jms
+[linux]: https://github.com/jim608/JMS-Linux
+[upstream]: https://github.com/DonutWare/Fladder
+[license]: https://github.com/jim608/JMS-Android/blob/jms/LICENSE
+[home]: https://raw.githubusercontent.com/jim608/JMS-Android/5a26ee3e80b05a6b49b13e3f34baf8c650b294fd/docs/images/jms-desktop-home.png
+[gallery]: https://github.com/jim608/JMS-Android/blob/5a26ee3e80b05a6b49b13e3f34baf8c650b294fd/docs/images/README.md
