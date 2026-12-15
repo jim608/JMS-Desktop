@@ -9,9 +9,9 @@ JMS is a Jellyfin player for Windows x64. Connect to your Jellyfin server to sea
 | Release | Choose it for |
 | --- | --- |
 | [Download the stable release][stable] | Everyday use. GitHub’s Latest page opens the newest stable Windows release. |
-| [Download the .72 prerelease][preview] | Try the updated home navigation and library layout. See [all releases][releases] for other builds. |
+| [Download the .74 prerelease][preview] | Try the independently maintained player and account preferences. See [all releases][releases] for other builds. |
 
-1. Expand **Assets** on the release page. Download the installer ending in `-x64-setup.exe` and the `SHA256SUMS.txt` file from the same release. Both stable `.58+67` and prerelease `.72+83` ship a Setup installer and require Windows x64 build 17763 or later. Some older releases also include a portable ZIP.
+1. Expand **Assets** on the release page. Download the installer ending in `-x64-setup.exe` and the `SHA256SUMS.txt` file from the same release. Both stable `.58+67` and prerelease `.74+85` ship a Setup installer and require Windows x64 build 17763 or later. Some older releases also include a portable ZIP.
 2. The installer is unsigned, so Windows SmartScreen may show an unknown-publisher warning. Open PowerShell in your download folder and run the command below. Compare the hash with the SHA-256 listed for the same filename, then run the installer if they match.
 3. Open JMS, enter your Jellyfin server address, and sign in with your account on that server.
 
@@ -21,10 +21,10 @@ Get-FileHash .\JMS-Windows-*-x64-setup.exe -Algorithm SHA256
 
 If JMS is already installed, open **Settings → About → Check for updates**. Enable **Receive pre-releases** to include test versions. Automatic checks notify you when an update is available. You choose when to download and install it.
 
-## What’s new in .72
+## What’s new in .74
 
-- **Home** keeps navigation at the top of the window so the JMS logo stays clear of the Resume button. Maximizing the window on a high-resolution display keeps the desktop controls available for mouse and keyboard.
-- **Library** scrolls the selected card into view as you browse with the arrow keys. List rows adjust their height to fit larger text.
+- **Account preferences** now use your existing JMS settings first. If you have none, JMS copies supported preferences from the same account in the previous version and keeps the originals intact.
+- **Playback** and picture-in-picture components are now maintained in the JMS source tree. Windows keeps the same playback engine version.
 
 ## Everyday features
 
@@ -48,7 +48,7 @@ JMS is based on [Fladder][upstream], retains the [GPLv3][license] license and ma
 
 [stable]: https://github.com/jim608/JMS-Desktop/releases/latest
 [releases]: https://github.com/jim608/JMS-Desktop/releases
-[preview]: https://github.com/jim608/JMS-Desktop/releases/tag/v0.12.1-jms.72%2B83
+[preview]: https://github.com/jim608/JMS-Desktop/releases/tag/v0.12.1-jms.74%2B85
 [app]: https://github.com/jim608/JMS-Android/tree/jms
 [linux]: https://github.com/jim608/JMS-Linux
 [upstream]: https://github.com/DonutWare/Fladder
