@@ -9,9 +9,9 @@ JMS 是 Windows x64 的 Jellyfin 播放器。連上自己的 Jellyfin 伺服器�
 | 版本 | 適合誰 |
 | --- | --- |
 | [下載穩定版][stable] | 一般使用。GitHub 的 Latest 頁面會開啟最新穩定版。 |
-| [下載 .66 測試版][preview] | 想先試用主、次字幕分別記住時間偏移等新功能。其他測試版見[所有版本][releases]。 |
+| [下載 .70 測試版][preview] | 想先試用新版播放器、影集重看與 Seerr 自動登入。其他測試版見[所有版本][releases]。 |
 
-1. 在版本頁展開 **Assets**，下載檔名以 `-x64-setup.exe` 結尾的安裝程式及同頁的 `SHA256SUMS.txt`。穩定版 `.58+67` 與測試版 `.66+77` 均提供 Setup，系統需求為 Windows x64、組建 17763 或更新版本。部分舊版另有 Portable ZIP。
+1. 在版本頁展開 **Assets**，下載檔名以 `-x64-setup.exe` 結尾的安裝程式及同頁的 `SHA256SUMS.txt`。穩定版 `.58+67` 與測試版 `.70+81` 均提供 Setup，系統需求為 Windows x64、組建 17763 或更新版本。部分舊版另有 Portable ZIP。
 2. 安裝檔未簽章，Windows SmartScreen 可能提示無法辨識發行者。在下載目錄開啟 PowerShell，執行下方指令，將安裝檔的雜湊值與清單中同檔名的 SHA-256 比對，相符後再執行安裝程式。
 3. 開啟 JMS，輸入 Jellyfin 伺服器網址，再用該伺服器的帳號登入。
 
@@ -21,23 +21,29 @@ Get-FileHash .\JMS-Windows-*-x64-setup.exe -Algorithm SHA256
 
 已安裝 JMS 的使用者可到 **設定 → 關於 → 檢查更新**。想接收預發行版時，先開啟 **接收測試版**。自動檢查只會通知，由你決定何時下載及安裝。
 
+## .70 測試版
+
+- **重新觀看**　從影集或季的詳情頁開始重看，已看過的下一集也會出現在「接著看」。原本的已看紀錄會保留。進度依裝置、伺服器與帳號分開保存。
+- **點片**　登入 JMS 後會自動連線到已驗證的 Seerr。若連線過期且無法自動恢復，請先確認伺服器，再依提示重新登入。
+- **操作**　新版首頁、詳情頁和播放器保留鍵盤操作。可從「設定」或「更多」開啟使用教學，在「關於」回報問題。
+
 ## 播放與字幕
 
-播放時可切換音軌、微調字幕時間，也可開啟環境光或睡眠計時器。`.66` 的 MPV 播放器可為主字幕和次字幕分別儲存時間偏移。下次同一帳號播放同一版本的影片、選到同一條字幕軌時，就會套用該軌的設定。
+播放時可切換音軌、微調字幕時間，也可開啟環境光或睡眠計時器。MPV 播放器可為主字幕和次字幕分別儲存時間偏移。下次同一帳號播放同一版本的影片、選到同一條字幕軌時，就會套用該軌的設定。
 
 ![JMS .44 Web 版在桌面寬度下的媒體庫首頁][home]
 
-這張圖使用示範媒體，展示 Windows 與 Web 共用的介面。出處與其他畫面見[截圖說明][gallery]。
+這是 .44 版搭配示範媒體的舊版畫面。出處與其他畫面見[截圖說明][gallery]。
 
 ## 原始碼與授權
 
 本倉庫保存 Windows 發行紀錄。要取得某一版的完整 App 原始碼，請下載同一版 **Assets** 中的 `JMS-Windows-…-source.zip`。GitHub 自動產生的 **Source code** 壓縮包是此發布倉庫的快照。各版原生依賴的授權與來源材料也附在同一頁。
 
-JMS 基於 [Fladder][upstream]，採用 [GPLv3][license]。共用 App 原始碼與 Android 版本在 [JMS-Android][app]，Linux 版本在 [JMS-Linux][linux]。
+JMS 源自 [Fladder][upstream]，採用 [GPLv3][license]，獨立維護版本與更新頻道。共用 App 原始碼與 Android 版本在 [JMS-Android][app]，Linux 版本在 [JMS-Linux][linux]。
 
 [stable]: https://github.com/jim608/JMS-Desktop/releases/latest
 [releases]: https://github.com/jim608/JMS-Desktop/releases
-[preview]: https://github.com/jim608/JMS-Desktop/releases/tag/v0.12.1-jms.66%2B77
+[preview]: https://github.com/jim608/JMS-Desktop/releases/tag/v0.12.1-jms.70%2B81
 [app]: https://github.com/jim608/JMS-Android/tree/jms
 [linux]: https://github.com/jim608/JMS-Linux
 [upstream]: https://github.com/DonutWare/Fladder
