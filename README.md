@@ -9,9 +9,9 @@ JMS 是 Windows x64 的 Jellyfin 播放器。連上自己的 Jellyfin 伺服器�
 | 版本 | 適合誰 |
 | --- | --- |
 | [下載穩定版][stable] | 一般使用。GitHub 的 Latest 頁面會開啟最新穩定版。 |
-| [下載 .71 測試版][preview] | 想在較小視窗或放大文字時試用新版播放控制列。其他測試版見[所有版本][releases]。 |
+| [下載 .72 測試版][preview] | 想試用修正後的首頁導覽列和媒體庫。其他測試版見[所有版本][releases]。 |
 
-1. 在版本頁展開 **Assets**，下載檔名以 `-x64-setup.exe` 結尾的安裝程式及同頁的 `SHA256SUMS.txt`。穩定版 `.58+67` 與測試版 `.71+82` 均提供 Setup，系統需求為 Windows x64、組建 17763 或更新版本。部分舊版另有 Portable ZIP。
+1. 在版本頁展開 **Assets**，下載檔名以 `-x64-setup.exe` 結尾的安裝程式及同頁的 `SHA256SUMS.txt`。穩定版 `.58+67` 與測試版 `.72+83` 均提供 Setup，系統需求為 Windows x64、組建 17763 或更新版本。部分舊版另有 Portable ZIP。
 2. 安裝檔未簽章，Windows SmartScreen 可能提示無法辨識發行者。在下載目錄開啟 PowerShell，執行下方指令，將安裝檔的雜湊值與清單中同檔名的 SHA-256 比對，相符後再執行安裝程式。
 3. 開啟 JMS，輸入 Jellyfin 伺服器網址，再用該伺服器的帳號登入。
 
@@ -21,11 +21,10 @@ Get-FileHash .\JMS-Windows-*-x64-setup.exe -Algorithm SHA256
 
 已安裝 JMS 的使用者可到 **設定 → 關於 → 檢查更新**。想接收預發行版時，先開啟 **接收測試版**。自動檢查只會通知，由你決定何時下載及安裝。
 
-## .71 測試版
+## .72 測試版
 
-- **播放控制**　縮小視窗時，播放鍵會避開進度條。視窗太矮時，可捲動控制列來選擇音訊、字幕或播放速度。
-- **媒體庫**　缺少封面時，卡片會優先顯示片名。開啟沒有照片的相簿也能正常返回。
-- **設定與離線檔案**　使用觸控鍵盤時，可捲動診斷網址輸入框並儲存或取消。放大文字後，離線刪除提示會自動換行。
+- **首頁**　導覽列固定在視窗頂端，JMS 標誌不再蓋住「繼續播放影片」。在高解析度螢幕上放大視窗，仍可使用滑鼠和鍵盤操作桌面介面。
+- **媒體庫**　用方向鍵瀏覽時，選取的卡片會捲到可見範圍。放大文字時，列表會依照內容調整高度。
 
 ## 常用功能
 
@@ -49,7 +48,7 @@ JMS 源自 [Fladder][upstream]，採用 [GPLv3][license]，獨立維護版本與
 
 [stable]: https://github.com/jim608/JMS-Desktop/releases/latest
 [releases]: https://github.com/jim608/JMS-Desktop/releases
-[preview]: https://github.com/jim608/JMS-Desktop/releases/tag/v0.12.1-jms.71%2B82
+[preview]: https://github.com/jim608/JMS-Desktop/releases/tag/v0.12.1-jms.72%2B83
 [app]: https://github.com/jim608/JMS-Android/tree/jms
 [linux]: https://github.com/jim608/JMS-Linux
 [upstream]: https://github.com/DonutWare/Fladder
