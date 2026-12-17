@@ -9,9 +9,9 @@ JMS is a Jellyfin player for Windows x64. Connect to your Jellyfin server to sea
 | Release | Choose it for |
 | --- | --- |
 | [Download the stable release][stable] | Everyday use. GitHub’s Latest page opens the newest stable Windows release. |
-| [Download the .78 prerelease][preview] | Try extended diagnostics. See [all releases][releases] for other builds. |
+| [Download the .79 prerelease][preview] | Try automatic update downloads. See [all releases][releases] for other builds. |
 
-1. Expand **Assets** on the release page. Download the installer ending in `-x64-setup.exe` and the `SHA256SUMS.txt` file from the same release. Both stable `.58+67` and prerelease `.78+89` ship a Setup installer and require Windows x64 build 17763 or later. Some older releases also include a portable ZIP.
+1. Expand **Assets** on the release page. Download the installer ending in `-x64-setup.exe` and the `SHA256SUMS.txt` file from the same release. Both stable `.58+67` and prerelease `.79+90` ship a Setup installer and require Windows x64 build 17763 or later. Some older releases also include a portable ZIP.
 2. The installer is unsigned, so Windows SmartScreen may show an unknown-publisher warning. Open PowerShell in your download folder and run the command below. Compare the hash with the SHA-256 listed for the same filename, then run the installer if they match.
 3. Open JMS, enter your Jellyfin server address, and sign in with your account on that server.
 
@@ -19,9 +19,15 @@ JMS is a Jellyfin player for Windows x64. Connect to your Jellyfin server to sea
 Get-FileHash .\JMS-Windows-*-x64-setup.exe -Algorithm SHA256
 ```
 
-If JMS is already installed, open **Settings → About → Check for updates**. Enable **Receive pre-releases** to include test versions. Automatic checks notify you when an update is available. You choose when to download and install it.
+If JMS is already installed, open **Settings → About → Check for updates**. Enable **Receive pre-releases** to include test versions. By default, JMS only notifies you about updates.
 
-## What’s new in .78
+## What’s new in .79
+
+With automatic checks enabled, go to **Settings → About** and turn on **Automatically download updates**. JMS downloads and verifies the installer while the app is idle in the foreground on Wi-Fi or Ethernet. Starting playback, joining SyncPlay or switching apps interrupts the automatic download. JMS asks before installing.
+
+Leave the option off if you use metered Wi-Fi. Your choice of stable or prerelease updates stays the same.
+
+## Diagnostic reports
 
 After your administrator updates the diagnostics receiver, enable basic reports in **Settings → About** to opt in to **extended diagnostics**. These reports help identify sluggish screens, buffering, dropped frames, and SyncPlay timing and reconnection issues.
 
@@ -54,7 +60,7 @@ JMS is based on [Fladder][upstream], retains the [GPLv3][license] license and ma
 
 [stable]: https://github.com/jim608/JMS-Desktop/releases/latest
 [releases]: https://github.com/jim608/JMS-Desktop/releases
-[preview]: https://github.com/jim608/JMS-Desktop/releases/tag/v0.12.1-jms.78%2B89
+[preview]: https://github.com/jim608/JMS-Desktop/releases/tag/v0.12.1-jms.79%2B90
 [app]: https://github.com/jim608/JMS-Android/tree/jms
 [linux]: https://github.com/jim608/JMS-Linux
 [upstream]: https://github.com/DonutWare/Fladder
