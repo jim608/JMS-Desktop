@@ -9,9 +9,9 @@ JMS is a Jellyfin player for Windows x64. Connect to your Jellyfin server to sea
 | Release | Choose it for |
 | --- | --- |
 | [Download the stable release][stable] | Everyday use. GitHub’s Latest page opens the newest stable Windows release. |
-| [Download the .76 prerelease][preview] | Try remote playback and new SyncPlay controls. See [all releases][releases] for other builds. |
+| [Download the .78 prerelease][preview] | Try extended diagnostics. See [all releases][releases] for other builds. |
 
-1. Expand **Assets** on the release page. Download the installer ending in `-x64-setup.exe` and the `SHA256SUMS.txt` file from the same release. Both stable `.58+67` and prerelease `.76+87` ship a Setup installer and require Windows x64 build 17763 or later. Some older releases also include a portable ZIP.
+1. Expand **Assets** on the release page. Download the installer ending in `-x64-setup.exe` and the `SHA256SUMS.txt` file from the same release. Both stable `.58+67` and prerelease `.78+89` ship a Setup installer and require Windows x64 build 17763 or later. Some older releases also include a portable ZIP.
 2. The installer is unsigned, so Windows SmartScreen may show an unknown-publisher warning. Open PowerShell in your download folder and run the command below. Compare the hash with the SHA-256 listed for the same filename, then run the installer if they match.
 3. Open JMS, enter your Jellyfin server address, and sign in with your account on that server.
 
@@ -21,7 +21,13 @@ Get-FileHash .\JMS-Windows-*-x64-setup.exe -Algorithm SHA256
 
 If JMS is already installed, open **Settings → About → Check for updates**. Enable **Receive pre-releases** to include test versions. Automatic checks notify you when an update is available. You choose when to download and install it.
 
-## What’s new in .76
+## What’s new in .78
+
+After your administrator updates the diagnostics receiver, enable basic reports in **Settings → About** to opt in to **extended diagnostics**. These reports help identify sluggish screens, buffering, dropped frames, and SyncPlay timing and reconnection issues.
+
+Upgrading leaves extended diagnostics off. Reports exclude accounts, titles, room codes and device identifiers. You can switch back to basic reports or turn reporting off at any time. Changing your account or the receiver requires fresh consent.
+
+## Playback across devices
 
 - **Remote playback** lets you start a movie or episode on your PC from your phone. In Remote Control on Windows, enable “Allow this account to control this device” and keep JMS in the foreground. Sign in to the same account on your phone and choose “Play on another device” on the details page.
 - **SyncPlay** lets you start a room from Home, join from the list or enter a six-digit code. The host can switch titles or start the next episode. The room panel shows how far ahead or behind you are.
@@ -48,7 +54,7 @@ JMS is based on [Fladder][upstream], retains the [GPLv3][license] license and ma
 
 [stable]: https://github.com/jim608/JMS-Desktop/releases/latest
 [releases]: https://github.com/jim608/JMS-Desktop/releases
-[preview]: https://github.com/jim608/JMS-Desktop/releases/tag/v0.12.1-jms.76%2B87
+[preview]: https://github.com/jim608/JMS-Desktop/releases/tag/v0.12.1-jms.78%2B89
 [app]: https://github.com/jim608/JMS-Android/tree/jms
 [linux]: https://github.com/jim608/JMS-Linux
 [upstream]: https://github.com/DonutWare/Fladder
