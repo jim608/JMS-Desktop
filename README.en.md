@@ -9,9 +9,9 @@ JMS is a Jellyfin player for Windows x64. Connect to your Jellyfin server to sea
 | Release | Choose it for |
 | --- | --- |
 | [Download the stable release][stable] | Everyday use. GitHub’s Latest page opens the newest stable Windows release. |
-| [Download the .81 prerelease][preview] | Try series tracking and subtitle timing by dialogue. See [all releases][releases] for other builds. |
+| [Download the .82 prerelease][preview] | Try scene bookmarks and a switch for the glow above and below the video. See [all releases][releases] for other builds. |
 
-1. Expand **Assets** on the release page. Download the installer ending in `-x64-setup.exe` and the `SHA256SUMS.txt` file from the same release. Both stable `.58+67` and prerelease `.81+92` ship a Setup installer and require Windows x64 build 17763 or later. Some older releases also include a portable ZIP.
+1. Expand **Assets** on the release page. Download the installer ending in `-x64-setup.exe` and the `SHA256SUMS.txt` file from the same release. Both stable `.58+67` and prerelease `.82+93` ship a Setup installer and require Windows x64 build 17763 or later. Some older releases also include a portable ZIP.
 2. The installer is unsigned, so Windows SmartScreen may show an unknown-publisher warning. Open PowerShell in your download folder and run the command below. Compare the hash with the SHA-256 listed for the same filename, then run the installer if they match.
 3. Open JMS, enter your Jellyfin server address, and sign in with your account on that server.
 
@@ -21,7 +21,11 @@ Get-FileHash .\JMS-Windows-*-x64-setup.exe -Algorithm SHA256
 
 If JMS is already installed, open **Settings → About → Check for updates**. Enable **Receive pre-releases** to include test versions. By default, JMS only notifies you about updates.
 
-## What’s new in .81
+## What’s new in .82
+
+Enable ambient lighting in **Settings → Player**, then turn off **Top and bottom ambient light** to keep just the side glow. Use scene bookmarks in the player menu to save a moment with a note and jump back to it. Bookmarks and device performance settings stay local.
+
+Enable **Sync across devices** on each device to share follows, rewatch progress and enabled series track preferences through Jellyfin. This feature is off by default.
 
 Select the bell on a series page to follow new episodes. If subtitles are out of sync, select the line you just heard in the subtitle offset menu. This requires online access to text subtitles. You can also enable per-series audio and subtitle preferences in player settings.
 
@@ -62,7 +66,7 @@ JMS is based on [Fladder][upstream], retains the [GPLv3][license] license and ma
 
 [stable]: https://github.com/jim608/JMS-Desktop/releases/latest
 [releases]: https://github.com/jim608/JMS-Desktop/releases
-[preview]: https://github.com/jim608/JMS-Desktop/releases/tag/v0.12.1-jms.81%2B92
+[preview]: https://github.com/jim608/JMS-Desktop/releases/tag/v0.12.1-jms.82%2B93
 [app]: https://github.com/jim608/JMS-Android/tree/jms
 [linux]: https://github.com/jim608/JMS-Linux
 [upstream]: https://github.com/DonutWare/Fladder
