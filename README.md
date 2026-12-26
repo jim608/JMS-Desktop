@@ -9,9 +9,9 @@ JMS 是 Windows x64 的 Jellyfin 播放器。連上自己的 Jellyfin 伺服器�
 | 版本 | 適合誰 |
 | --- | --- |
 | [下載穩定版][stable] | 一般使用。GitHub 的 Latest 頁面會開啟最新穩定版。 |
-| [下載 .82 測試版][preview] | 想試用場景書籤與上下環境光開關。其他測試版見[所有版本][releases]。 |
+| [下載 .84 測試版][preview] | 想試用跟著影片變化的環境光和片頭提示。其他測試版見[所有版本][releases]。 |
 
-1. 在版本頁展開 **Assets**，下載檔名以 `-x64-setup.exe` 結尾的安裝程式及同頁的 `SHA256SUMS.txt`。穩定版 `.58+67` 與測試版 `.82+93` 均提供 Setup，系統需求為 Windows x64、組建 17763 或更新版本。部分舊版另有 Portable ZIP。
+1. 在版本頁展開 **Assets**，下載檔名以 `-x64-setup.exe` 結尾的安裝程式及同頁的 `SHA256SUMS.txt`。穩定版 `.58+67` 與測試版 `.84+95` 均提供 Setup，系統需求為 Windows x64、組建 17763 或更新版本。部分舊版另有 Portable ZIP。
 2. 安裝檔未簽章，Windows SmartScreen 可能提示無法辨識發行者。在下載目錄開啟 PowerShell，執行下方指令，將安裝檔的雜湊值與清單中同檔名的 SHA-256 比對，相符後再執行安裝程式。
 3. 開啟 JMS，輸入 Jellyfin 伺服器網址，再用該伺服器的帳號登入。
 
@@ -21,9 +21,15 @@ Get-FileHash .\JMS-Windows-*-x64-setup.exe -Algorithm SHA256
 
 已安裝 JMS 的使用者可到 **設定 → 關於 → 檢查更新**。想接收預發行版時，先開啟 **接收測試版**。預設只會通知你有更新。
 
-## .82 測試版
+## .84 測試版
 
-在「設定 → 播放器」開啟環境光後，可以單獨關閉「上下環境光」，只保留左右光暈。播放選單新增場景書籤，可加上備註並跳回該段。書籤和裝置效能設定保存在本機。
+在「設定 → 播放器」開啟環境光，光暈就會自動跟著影片變化，不必設定更新秒數。你仍可調整強度與擴散範圍，也可關閉「上下環境光」，只保留左右光暈。
+
+如果伺服器沒有提供片頭標記，JMS 會根據「片頭」、OP 或 Opening 等章節名稱及下一章的開始時間顯示提示。選「跳過片頭」就能直接進入正片，選「繼續觀看」會收起提示。由章節辨識出的片頭一律由你決定是否跳過。
+
+### 其他播放功能
+
+在播放選單新增場景書籤，即可加上備註並跳回該段。書籤和裝置效能設定保存在本機。
 
 在各台裝置分別開啟「跨裝置同步」後，JMS 會透過 Jellyfin 同步追番、重看進度與已啟用的影集選軌偏好。此功能預設關閉。
 
@@ -66,7 +72,7 @@ JMS 源自 [Fladder][upstream]，採用 [GPLv3][license]，獨立維護版本與
 
 [stable]: https://github.com/jim608/JMS-Desktop/releases/latest
 [releases]: https://github.com/jim608/JMS-Desktop/releases
-[preview]: https://github.com/jim608/JMS-Desktop/releases/tag/v0.12.1-jms.82%2B93
+[preview]: https://github.com/jim608/JMS-Desktop/releases/tag/v0.12.1-jms.84%2B95
 [app]: https://github.com/jim608/JMS-Android/tree/jms
 [linux]: https://github.com/jim608/JMS-Linux
 [upstream]: https://github.com/DonutWare/Fladder
