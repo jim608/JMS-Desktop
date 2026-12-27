@@ -9,9 +9,9 @@ JMS 是 Windows x64 的 Jellyfin 播放器。連上自己的 Jellyfin 伺服器�
 | 版本 | 適合誰 |
 | --- | --- |
 | [下載穩定版][stable] | 一般使用。GitHub 的 Latest 頁面會開啟最新穩定版。 |
-| [下載 .84 測試版][preview] | 想試用跟著影片變化的環境光和片頭提示。其他測試版見[所有版本][releases]。 |
+| [下載 .86 測試版][preview] | 想試用年度回顧與追番週表。其他測試版見[所有版本][releases]。 |
 
-1. 在版本頁展開 **Assets**，下載檔名以 `-x64-setup.exe` 結尾的安裝程式及同頁的 `SHA256SUMS.txt`。穩定版 `.58+67` 與測試版 `.84+95` 均提供 Setup，系統需求為 Windows x64、組建 17763 或更新版本。部分舊版另有 Portable ZIP。
+1. 在版本頁展開 **Assets**，下載檔名以 `-x64-setup.exe` 結尾的安裝程式及同頁的 `SHA256SUMS.txt`。穩定版 `.58+67` 與測試版 `.86+97` 均提供 Setup，系統需求為 Windows x64、組建 17763 或更新版本。部分舊版另有 Portable ZIP。
 2. 安裝檔未簽章，Windows SmartScreen 可能提示無法辨識發行者。在下載目錄開啟 PowerShell，執行下方指令，將安裝檔的雜湊值與清單中同檔名的 SHA-256 比對，相符後再執行安裝程式。
 3. 開啟 JMS，輸入 Jellyfin 伺服器網址，再用該伺服器的帳號登入。
 
@@ -21,7 +21,13 @@ Get-FileHash .\JMS-Windows-*-x64-setup.exe -Algorithm SHA256
 
 已安裝 JMS 的使用者可到 **設定 → 關於 → 檢查更新**。想接收預發行版時，先開啟 **接收測試版**。預設只會通知你有更新。
 
-## .84 測試版
+JMS 只檢查最近 20 筆發布。如果沒有開啟「接收測試版」，可能會看到此頻道沒有版本。仍可到[穩定版下載頁][stable]取得 .58+67。
+
+## .86 測試版
+
+開啟觀看統計時，JMS 會依 Jellyfin 的最後播放日期，把每個項目的片長或播放進度計入對應年度一次。這是估計時數，裝置上的實際計時會另外列出。你可以把 2026 年度回顧存成圖片，圖片不含片名、類型或帳號。
+
+追番週表可按日或整週瀏覽，播出時間以 Jellyfin 提供的資料為準。播放時，橫向控制列下方的遮罩會逐漸淡出，章節清單也能捲動到最後一項。
 
 在「設定 → 播放器」開啟環境光，光暈就會自動跟著影片變化，不必設定更新秒數。你仍可調整強度與擴散範圍，也可關閉「上下環境光」，只保留左右光暈。
 
@@ -72,7 +78,7 @@ JMS 源自 [Fladder][upstream]，採用 [GPLv3][license]，獨立維護版本與
 
 [stable]: https://github.com/jim608/JMS-Desktop/releases/latest
 [releases]: https://github.com/jim608/JMS-Desktop/releases
-[preview]: https://github.com/jim608/JMS-Desktop/releases/tag/v0.12.1-jms.84%2B95
+[preview]: https://github.com/jim608/JMS-Desktop/releases/tag/v0.12.1-jms.86%2B97
 [app]: https://github.com/jim608/JMS-Android/tree/jms
 [linux]: https://github.com/jim608/JMS-Linux
 [upstream]: https://github.com/DonutWare/Fladder
