@@ -9,9 +9,9 @@ JMS is a Jellyfin player for Windows x64. Connect to your Jellyfin server to sea
 | Release | Choose it for |
 | --- | --- |
 | [Download the stable release][stable] | Everyday use. GitHub’s Latest page opens the newest stable Windows release. |
-| [Download the .87 prerelease][preview] | Explore viewing trends or filter the weekly schedule for episodes you can watch. See [all releases][releases] for other builds. |
+| [Download the .88 prerelease][preview] | Try the updated installer, wide-screen home layout and gamepad controls. See [all releases][releases] for other builds. |
 
-1. Expand **Assets** on the release page. Download the installer ending in `-x64-setup.exe` and the `SHA256SUMS.txt` file from the same release. Both stable `.58+67` and prerelease `.87+98` ship a Setup installer and require Windows x64 build 17763 or later. Some older releases also include a portable ZIP.
+1. Expand **Assets** on the release page. Download the installer ending in `-x64-setup.exe` and the `SHA256SUMS.txt` file from the same release. Both stable `.58+67` and prerelease `.88+99` ship a Setup installer and require Windows x64 build 17763 or later. Some older releases also include a portable ZIP.
 2. The installer is unsigned, so Windows SmartScreen may show an unknown-publisher warning. Open PowerShell in your download folder and run the command below. Compare the hash with the SHA-256 listed for the same filename, then run the installer if they match.
 3. Open JMS, enter your Jellyfin server address, and sign in with your account on that server.
 
@@ -23,11 +23,11 @@ If JMS is already installed, open **Settings → About → Check for updates**. 
 
 In .87, if the first 20 entries are all previews, JMS also checks the repository’s designated stable release. For older clients that show no stable version, the [stable release page][stable] offers .58+67.
 
-## What’s new in .87
+## What’s new in .88
 
-In your 2026 recap, switch between daily, weekly and monthly trends. Select a bar to see the dates and estimated viewing time, or use the date picker to go straight to a day. Each Jellyfin item counts once, using its last play date and runtime or resume position.
+When you update JMS, Setup asks before closing the matching window. The playback overlay reaches the bottom edge, and updated ambient light sampling helps reduce flicker at the sides.
 
-Open the date range in Following to pick a day or see the full week. Filter episodes by availability or resume progress. Large libraries load posters on demand, and playlists keep your selection even when a song appears twice.
+Home rows now use consistent card sizes, and long titles wrap in narrow windows. In controller mode, press A when Skip Intro appears. Opening Series keeps the category name visible.
 
 ### Playback controls
 
@@ -80,7 +80,7 @@ JMS is based on [Fladder][upstream], retains the [GPLv3][license] license and ma
 
 [stable]: https://github.com/jim608/JMS-Desktop/releases/latest
 [releases]: https://github.com/jim608/JMS-Desktop/releases
-[preview]: https://github.com/jim608/JMS-Desktop/releases/tag/v0.12.1-jms.87%2B98
+[preview]: https://github.com/jim608/JMS-Desktop/releases/tag/v0.12.1-jms.88%2B99
 [app]: https://github.com/jim608/JMS-Android/tree/jms
 [linux]: https://github.com/jim608/JMS-Linux
 [upstream]: https://github.com/DonutWare/Fladder

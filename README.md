@@ -9,9 +9,9 @@ JMS 是 Windows x64 的 Jellyfin 播放器。連上自己的 Jellyfin 伺服器�
 | 版本 | 適合誰 |
 | --- | --- |
 | [下載穩定版][stable] | 一般使用。GitHub 的 Latest 頁面會開啟最新穩定版。 |
-| [下載 .87 測試版][preview] | 想按日查看觀看趨勢，或在週表篩選可看的集數。其他測試版見[所有版本][releases]。 |
+| [下載 .88 測試版][preview] | 體驗新版安裝程式、寬螢幕首頁和手把操作。其他測試版見[所有版本][releases]。 |
 
-1. 在版本頁展開 **Assets**，下載檔名以 `-x64-setup.exe` 結尾的安裝程式及同頁的 `SHA256SUMS.txt`。穩定版 `.58+67` 與測試版 `.87+98` 均提供 Setup，系統需求為 Windows x64、組建 17763 或更新版本。部分舊版另有 Portable ZIP。
+1. 在版本頁展開 **Assets**，下載檔名以 `-x64-setup.exe` 結尾的安裝程式及同頁的 `SHA256SUMS.txt`。穩定版 `.58+67` 與測試版 `.88+99` 均提供 Setup，系統需求為 Windows x64、組建 17763 或更新版本。部分舊版另有 Portable ZIP。
 2. 安裝檔未簽章，Windows SmartScreen 可能提示無法辨識發行者。在下載目錄開啟 PowerShell，執行下方指令，將安裝檔的雜湊值與清單中同檔名的 SHA-256 比對，相符後再執行安裝程式。
 3. 開啟 JMS，輸入 Jellyfin 伺服器網址，再用該伺服器的帳號登入。
 
@@ -23,11 +23,11 @@ Get-FileHash .\JMS-Windows-*-x64-setup.exe -Algorithm SHA256
 
 從 .87 起，如果最近 20 筆都是測試版，JMS 會再向原儲存庫查詢穩定版。舊版若找不到穩定更新，可從[穩定版下載頁][stable]取得 .58+67。
 
-## .87 測試版
+## .88 測試版
 
-在 2026 年度回顧中切換每日、每週或每月趨勢。點選長條即可查看該段日期與預估時數，也能用日期選擇器跳到指定日。JMS 會依 Jellyfin 的最後播放日期、片長或續播進度估算，每項只計一次。
+更新 JMS 時，安裝程式會先詢問是否關閉對應的舊版視窗。播放控制列下方的遮罩會延伸到視窗底部，兩側環境光也調整了取樣方式以減少閃動。
 
-在追番週表點選日期範圍，可選一天或顯示整週，再用「可看」或「繼續看」篩選集數。瀏覽大型媒體庫時按需載入海報，同一首歌在播放清單出現多次時也能保留你選取的位置。
+首頁的影片列使用一致的卡片尺寸，長片名在小視窗中也能換行。手把模式出現「跳過片頭」時可按 A 跳過。點選「影集」會保留分類標題。
 
 ### 播放控制
 
@@ -80,7 +80,7 @@ JMS 源自 [Fladder][upstream]，採用 [GPLv3][license]，獨立維護版本與
 
 [stable]: https://github.com/jim608/JMS-Desktop/releases/latest
 [releases]: https://github.com/jim608/JMS-Desktop/releases
-[preview]: https://github.com/jim608/JMS-Desktop/releases/tag/v0.12.1-jms.87%2B98
+[preview]: https://github.com/jim608/JMS-Desktop/releases/tag/v0.12.1-jms.88%2B99
 [app]: https://github.com/jim608/JMS-Android/tree/jms
 [linux]: https://github.com/jim608/JMS-Linux
 [upstream]: https://github.com/DonutWare/Fladder
